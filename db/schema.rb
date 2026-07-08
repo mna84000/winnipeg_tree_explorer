@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_08_012713) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_08_023513) do
   create_table "categories", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -25,12 +25,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_08_012713) do
 
   create_table "trees", force: :cascade do |t|
     t.string "botanical_name"
+    t.integer "category_id", null: false
     t.string "common_name"
     t.datetime "created_at", null: false
     t.integer "diameter"
     t.decimal "latitude"
     t.decimal "longitude"
+    t.integer "neighbourhood_id", null: false
     t.integer "tree_id"
     t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_trees_on_category_id"
+    t.index ["neighbourhood_id"], name: "index_trees_on_neighbourhood_id"
   end
+
+  add_foreign_key "trees", "categories"
+  add_foreign_key "trees", "neighbourhoods"
 end
