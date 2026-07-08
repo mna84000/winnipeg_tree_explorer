@@ -1,0 +1,25 @@
+<h1><%= @category.name %></h1>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Common Name</th>
+      <th>Diameter</th>
+      <th>Neighbourhood</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @trees.each do |tree| %>
+      <tr>
+        <td><%= tree.common_name %></td>
+        <td><%= tree.diameter %></td>
+        <td><%= tree.neighbourhood.name %></td>
+        <td><%= link_to "View", tree_path(tree) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Back to Categories", categories_path, class: "btn btn-secondary" %>
