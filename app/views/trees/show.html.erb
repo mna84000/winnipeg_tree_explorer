@@ -1,0 +1,75 @@
+<div class="row">
+  <div class="col-md-8">
+    <h1><%= @tree.common_name.presence || "Unknown Tree" %></h1>
+
+    <table class="table table-bordered">
+      <tr>
+        <th>Tree ID</th>
+        <td><%= @tree.tree_id %></td>
+      </tr>
+
+      <tr>
+        <th>Common Name</th>
+        <td><%= @tree.common_name.presence || "Unknown" %></td>
+      </tr>
+
+      <tr>
+        <th>Botanical Name</th>
+        <td><%= @tree.botanical_name.presence || "Unknown" %></td>
+      </tr>
+
+      <tr>
+        <th>Diameter</th>
+        <td>
+          <% if @tree.diameter.present? %>
+            <%= @tree.diameter %> cm
+          <% else %>
+            Unknown
+          <% end %>
+        </td>
+      </tr>
+
+      <tr>
+        <th>Neighbourhood</th>
+        <td><%= @tree.neighbourhood.name %></td>
+      </tr>
+
+      <tr>
+        <th>Latitude</th>
+        <td><%= @tree.latitude %></td>
+      </tr>
+
+      <tr>
+        <th>Longitude</th>
+        <td><%= @tree.longitude %></td>
+      </tr>
+    </table>
+
+    <% if @tree.latitude.present? && @tree.longitude.present? %>
+      <h3>Tree Location</h3>
+
+      <iframe
+        width="100%"
+        height="350"
+        style="border:0"
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=<%= @tree.longitude.to_f - 0.005 %>,<%= @tree.latitude.to_f - 0.005 %>,<%= @tree.longitude.to_f + 0.005 %>,<%= @tree.latitude.to_f + 0.005 %>&layer=mapnik&marker=<%= @tree.latitude %>,<%= @tree.longitude %>">
+      </iframe>
+    <% end %>
+
+    <br><br>
+
+    <%= link_to "← Back to Trees", trees_path, class: "btn btn-secondary" %>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">About this Tree</h5>
+        <p class="card-text">
+          This page displays detailed information from the Winnipeg Tree Inventory dataset.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
