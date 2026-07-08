@@ -1,0 +1,9 @@
+<h1>Neighbourhoods</h1>
+
+<ul class="list-group">
+  <% @neighbourhoods.each do |neighbourhood| %>
+    <li class="list-group-item">
+      <%= link_to neighbourhood.name, neighbourhood_path(neighbourhood) %>
+    </li>
+  <% end %>
+</ul>
