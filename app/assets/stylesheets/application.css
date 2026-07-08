@@ -8,3 +8,9 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+nav.pagination a,
+nav.pagination span,
+.pagination a,
+.pagination span {
+  margin: 0 6px;
+}
