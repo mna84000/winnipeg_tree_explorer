@@ -13,6 +13,7 @@ gem "jbuilder"
 # Added gems
 gem "csv"
 gem "kaminari"
+gem "fiddle"
 
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
